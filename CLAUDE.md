@@ -18,6 +18,7 @@ sfcct-tracker/
 ├── data/
 │   ├── CreditConsumptionTable.pdf      # 取得したPDF（Git管理）
 │   └── CreditConsumptionTable.md       # 変換済みMarkdown（Git管理）
+├── .python-version                     # Python バージョン固定（3.13）
 ├── pyproject.toml                      # uv プロジェクト設定
 ├── uv.lock
 ├── CLAUDE.md                           # このファイル
