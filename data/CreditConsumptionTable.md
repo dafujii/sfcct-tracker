@@ -1,5 +1,5 @@
 Snowflake Service Consumption Table
-Effective: December 16, 2026
+Effective: December 18, 2026
 Consumption
 Generally. The Snowflake Service is a cloud data platform provided by Snowflake (“Snowflake”, “we”, “us”, “our”) to Snowflake customers (each a
 “Customer”, “you”, “your”) as a service which consumes resources for distinct functions as set forth herein and is available in several different editions
@@ -1523,6 +1523,7 @@ claude-haiku-5-5-long-context  0.25  1.25  -  0.313  0.50  0.025
 | claude-opus-5                | 2.50   | 12.50  | -      | 3.125  | 5.00  | 0.25   |
 | claude-opus-5-5              | 2.00   | 10.00  | -      | 2.5    | 4.00  | 0.10   |
 | deepseek-v4-flash            | 0.22   | 0.66   | -      | -      | -     | 0.007  |
+| deepseek-v4.1-flash-1214     | 0.15   | 0.60   | -      | -      | -     | 0.003  |
 | glm-5.3                      | 0.84   | 2.64   | 1.05   | -      | -     | 0.156  |
 | glm-5.4                      | 0.70   | 2.20   | 0.875  | -      | -     | 0.13   |
 | grok-4.20                    | 0.625  | 1.25   | -      | -      | -     | 0.1    |
@@ -1544,7 +1545,6 @@ claude-haiku-5-5-long-context  0.25  1.25  -  0.313  0.50  0.025
 | openai-gpt-5.4-mini          | 0.375  | 2.25   | -      | -      | -     | 0.038  |
 | openai-gpt-5.4-nano          | 0.10   | 0.625  | -      | -      | -     | 0.01   |
 | openai-gpt-5.5               | 2.50   | 15.00  | -      | -      | -     | 0.25   |
-| openai-gpt-5.5-long-context  | 5.00   | 22.50  | -      | -      | -     | 0.50   |
 
 |     |     |     |     |     |     | 20  |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1555,8 +1555,9 @@ Model
 |     |     |     |     | Cache Write  Cache Write  |     |     |
 | --- | --- | --- | --- | ------------------------- | --- | --- |
 Input  Output  Cache Write  (5-minute)  (60-minute)  Cache Read
-| openai-gpt-5.6-luna  | 0.10  | 0.60  | 0.125  | -   | -   | 0.01  |
-| -------------------- | ----- | ----- | ------ | --- | --- | ----- |
+| openai-gpt-5.5-long-context  | 5.00  | 22.50  | -      | -   | -   | 0.50  |
+| ---------------------------- | ----- | ------ | ------ | --- | --- | ----- |
+| openai-gpt-5.6-luna          | 0.10  | 0.60   | 0.125  | -   | -   | 0.01  |
 openai-gpt-5.6-luna-long-context  0.20  0.90  0.25  -  -  0.02
 | openai-gpt-5.6-sol  | 2.50  | 15.00  | 3.125  | -   | -   | 0.25  |
 | ------------------- | ----- | ------ | ------ | --- | --- | ----- |
@@ -1593,37 +1594,36 @@ openai-gpt-6.3-astra-long-context  8.00  30.00  10.00  -  -  0.40
 Table 6(c): Snowflake AI Features Table, Cortex Inference, Cortex Sense
 Snowflake-managed compute (AI Credits per one million Tokens)
 Model
-|                  |     |     | Input  |     | Output  |     |
-| ---------------- | --- | --- | ------ | --- | ------- | --- |
-| llama3.1-70b     |     |     | 0.36   |     | 0.36    |     |
-| llama3.1-8b      |     |     | 0.11   |     | 0.11    |     |
-| llama3.2-1b      |     |     | 0.05   |     | 0.05    |     |
-| llama3.2-3b      |     |     | 0.075  |     | 0.075   |     |
-| llama3.3-70b     |     |     | 0.36   |     | 0.36    |     |
-| llama4-maverick  |     |     | 0.12   |     | 0.485   |     |
-| mistral-large2   |     |     | 1.00   |     | 3.00    |     |
-| mistral-7b       |     |     | 0.075  |     | 0.10    |     |
+|                  |     | Input  |     |     | Output  |     |
+| ---------------- | --- | ------ | --- | --- | ------- | --- |
+| llama3.1-70b     |     | 0.36   |     |     | 0.36    |     |
+| llama3.1-8b      |     | 0.11   |     |     | 0.11    |     |
+| llama3.2-1b      |     | 0.05   |     |     | 0.05    |     |
+| llama3.2-3b      |     | 0.075  |     |     | 0.075   |     |
+| llama3.3-70b     |     | 0.36   |     |     | 0.36    |     |
+| llama4-maverick  |     | 0.12   |     |     | 0.485   |     |
+| mistral-large2   |     | 1.00   |     |     | 3.00    |     |
+| mistral-7b       |     | 0.075  |     |     | 0.10    |     |
 
 Table 6(d): Snowflake AI Features Table, Snowflake CoWork, Cortex Agents, & Cortex Analyst via Snowflake CoWork or Cortex Agents
 Snowflake-managed compute (AI Credits per one million Tokens)
 Model
-|                   |        |         |              | Cache Write  Cache Write  |              |             |
-| ----------------- | ------ | ------- | ------------ | ------------------------- | ------------ | ----------- |
-|                   | Input  | Output  | Cache Write  |                           |              | Cache Read  |
-|                   |        |         |              | (5-minute)                | (60-minute)  |             |
-| claude-fable-5    | 6.50   | 32.50   | -            | 8.13                      | -            | 0.65        |
-| claude-fable-5-1  | 6.50   | 32.50   | -            | 8.125                     | -            | 0.163       |
-| claude-fable-5-2  | 5.20   | 26.00   | -            | 6.50                      | -            | 0.13        |
-| claude-haiku-4-5  | 0.65   | 3.25    | -            | 0.81                      | -            | 0.06        |
-| claude-haiku-5-5  | 0.065  | 0.325   | -            | 0.082                     | -            | 0.007       |
+Input  Output  Cache Write  Cache Write  Cache Write  Cache Read
+|                   |        |        |     | (5-minute)  | (60-minute)  |        |
+| ----------------- | ------ | ------ | --- | ----------- | ------------ | ------ |
+| claude-fable-5    | 6.50   | 32.50  | -   | 8.13        | -            | 0.65   |
+| claude-fable-5-1  | 6.50   | 32.50  | -   | 8.125       | -            | 0.163  |
+| claude-fable-5-2  | 5.20   | 26.00  | -   | 6.50        | -            | 0.13   |
+| claude-haiku-4-5  | 0.65   | 3.25   | -   | 0.81        | -            | 0.06   |
+| claude-haiku-5-5  | 0.065  | 0.325  | -   | 0.082       | -            | 0.007  |
 claude-haiku-5-5-long-context  0.325  1.625  -  0.407  -  0.033
 | claude-opus-4-5  | 3.25  | 16.26  | -   | 4.07  | -   | 0.33  |
 | ---------------- | ----- | ------ | --- | ----- | --- | ----- |
 | claude-opus-4-6  | 3.25  | 16.26  | -   | 4.07  | -   | 0.33  |
 | claude-opus-4-7  | 3.25  | 16.26  | -   | 4.07  | -   | 0.33  |
-| claude-opus-4-8  | 3.25  | 16.26  | -   | 4.07  | -   | 0.33  |
 
-  21
+|     |     |     |     |     |     | 21  |
+| --- | --- | --- | --- | --- | --- | --- |
 
 Table 6(d): Snowflake AI Features Table, Snowflake CoWork, Cortex Agents, & Cortex Analyst via Snowflake CoWork or Cortex Agents
 Snowflake-managed compute (AI Credits per one million Tokens)
@@ -1631,42 +1631,42 @@ Model
 |     |     |     |     | Cache Write  Cache Write  |     |     |
 | --- | --- | --- | --- | ------------------------- | --- | --- |
 Input  Output  Cache Write  (5-minute)  (60-minute)  Cache Read
-| claude-opus-5          | 3.25   | 16.25  | -   | 4.063  | -   | 0.325  |
-| ---------------------- | ------ | ------ | --- | ------ | --- | ------ |
-| claude-opus-5-5        | 2.60   | 13.00  | -   | 3.25   | -   | 0.13   |
-| claude-sonnet-4-5      | 1.95   | 9.76   | -   | 2.44   | -   | 0.20   |
-| claude-sonnet-4-6      | 1.95   | 9.76   | -   | 2.44   | -   | 0.20   |
-| claude-sonnet-5        | 1.30   | 6.50   | -   | 1.625  | -   | 0.13   |
-| claude-sonnet-5-5      | 1.30   | 6.50   | -   | 1.625  | -   | 0.065  |
-| deepseek-v4-flash      | 0.286  | 0.858  | -   | -      | -   | 0.009  |
-| gemini-2-5-flash       | 0.18   | 1.48   | -   | -      | -   | 0.02   |
-| gemini-3.1-flash-lite  | 0.163  | 0.975  | -   | -      | -   | 0.017  |
-| gemini-3.1-pro         | 1.30   | 7.81   | -   | -      | -   | 0.13   |
-| gemini-3.5-flash       | 0.98   | 5.85   | -   | -      | -   | 0.10   |
-gemini-3.7-flash23
-|                              | 0.488  | 2.438   | -      | -   | -   | 0.049  |
-| ---------------------------- | ------ | ------- | ------ | --- | --- | ------ |
-| gemini-3.8-flash23           | 0.488  | 2.438   | -      | -   | -   | 0.049  |
-| gemini-4-argon               | 2.60   | 13.00   | -      | -   | -   | 0.13   |
-| gemini-4-carbon              | 2.60   | 13.00   | -      | -   | -   | 0.13   |
-| gemini-4-hydrogen            | 0.975  | 4.875   | -      | -   | -   | 0.049  |
-| gemini-4-neon                | 1.95   | 9.75    | -      | -   | -   | 0.098  |
-| glm-5.3                      | 1.092  | 3.432   | 1.365  | -   | -   | 0.203  |
-| glm-5.4                      | 0.91   | 2.86    | 1.138  | -   | -   | 0.169  |
-| grok-4.6                     | 1.30   | 3.90    | -      | -   | -   | 0.325  |
-| grok-4.7                     | 1.30   | 3.90    | -      | -   | -   | 0.325  |
-| kimi-k3                      | 1.95   | 9.75    | 2.438  | -   | -   | 0.195  |
-| kimi-k3.1-pro                | 1.495  | 7.475   | -      | -   | -   | 0.150  |
-| openai-gpt-4.1               | 1.30   | 5.20    | -      | -   | -   | 0.33   |
-| openai-gpt-5                 | 0.81   | 6.51    | -      | -   | -   | 0.08   |
-| openai-gpt-5-mini            | 0.16   | 1.30    | -      | -   | -   | 0.02   |
-| openai-gpt-5.1               | 0.81   | 6.51    | -      | -   | -   | 0.08   |
-| openai-gpt-5.2               | 1.14   | 9.11    | -      | -   | -   | 0.11   |
-| openai-gpt-5.4               | 1.63   | 9.76    | -      | -   | -   | 0.16   |
-| openai-gpt-5.4-long-context  | 3.25   | 14.625  | -      | -   | -   | 0.325  |
-| openai-gpt-5.5               | 3.25   | 19.50   | -      | -   | -   | 0.33   |
-| openai-gpt-5.5-long-context  | 6.50   | 29.25   | -      | -   | -   | 0.65   |
-| openai-gpt-5.6-luna          | 0.13   | 0.78    | 0.163  | -   | -   | 0.013  |
+| claude-opus-4-8              | 3.25   | 16.26   | -      | 4.07   | -   | 0.33   |
+| ---------------------------- | ------ | ------- | ------ | ------ | --- | ------ |
+| claude-opus-5                | 3.25   | 16.25   | -      | 4.063  | -   | 0.325  |
+| claude-opus-5-5              | 2.60   | 13.00   | -      | 3.25   | -   | 0.13   |
+| claude-sonnet-4-5            | 1.95   | 9.76    | -      | 2.44   | -   | 0.20   |
+| claude-sonnet-4-6            | 1.95   | 9.76    | -      | 2.44   | -   | 0.20   |
+| claude-sonnet-5              | 1.30   | 6.50    | -      | 1.625  | -   | 0.13   |
+| claude-sonnet-5-5            | 1.30   | 6.50    | -      | 1.625  | -   | 0.065  |
+| deepseek-v4-flash            | 0.286  | 0.858   | -      | -      | -   | 0.009  |
+| deepseek-v4.1-flash-1214     | 0.195  | 0.78    | -      | -      | -   | 0.004  |
+| gemini-2-5-flash             | 0.18   | 1.48    | -      | -      | -   | 0.02   |
+| gemini-3.1-flash-lite        | 0.163  | 0.975   | -      | -      | -   | 0.017  |
+| gemini-3.1-pro               | 1.30   | 7.81    | -      | -      | -   | 0.13   |
+| gemini-3.5-flash             | 0.98   | 5.85    | -      | -      | -   | 0.10   |
+| gemini-3.7-flash23           | 0.488  | 2.438   | -      | -      | -   | 0.049  |
+| gemini-3.8-flash23           | 0.488  | 2.438   | -      | -      | -   | 0.049  |
+| gemini-4-argon               | 2.60   | 13.00   | -      | -      | -   | 0.13   |
+| gemini-4-carbon              | 2.60   | 13.00   | -      | -      | -   | 0.13   |
+| gemini-4-hydrogen            | 0.975  | 4.875   | -      | -      | -   | 0.049  |
+| gemini-4-neon                | 1.95   | 9.75    | -      | -      | -   | 0.098  |
+| glm-5.3                      | 1.092  | 3.432   | 1.365  | -      | -   | 0.203  |
+| glm-5.4                      | 0.91   | 2.86    | 1.138  | -      | -   | 0.169  |
+| grok-4.6                     | 1.30   | 3.90    | -      | -      | -   | 0.325  |
+| grok-4.7                     | 1.30   | 3.90    | -      | -      | -   | 0.325  |
+| kimi-k3                      | 1.95   | 9.75    | 2.438  | -      | -   | 0.195  |
+| kimi-k3.1-pro                | 1.495  | 7.475   | -      | -      | -   | 0.150  |
+| openai-gpt-4.1               | 1.30   | 5.20    | -      | -      | -   | 0.33   |
+| openai-gpt-5                 | 0.81   | 6.51    | -      | -      | -   | 0.08   |
+| openai-gpt-5-mini            | 0.16   | 1.30    | -      | -      | -   | 0.02   |
+| openai-gpt-5.1               | 0.81   | 6.51    | -      | -      | -   | 0.08   |
+| openai-gpt-5.2               | 1.14   | 9.11    | -      | -      | -   | 0.11   |
+| openai-gpt-5.4               | 1.63   | 9.76    | -      | -      | -   | 0.16   |
+| openai-gpt-5.4-long-context  | 3.25   | 14.625  | -      | -      | -   | 0.325  |
+| openai-gpt-5.5               | 3.25   | 19.50   | -      | -      | -   | 0.33   |
+| openai-gpt-5.5-long-context  | 6.50   | 29.25   | -      | -      | -   | 0.65   |
+| openai-gpt-5.6-luna          | 0.13   | 0.78    | 0.163  | -      | -   | 0.013  |
 openai-gpt-5.6-luna-long-context  0.26  1.17  0.325  -  -  0.026
 | openai-gpt-5.6-sol  | 3.25  | 19.50  | 4.063  | -   | -   | 0.325  |
 | ------------------- | ----- | ------ | ------ | --- | --- | ------ |
@@ -1691,9 +1691,6 @@ openai-gpt-6.1-terra-long-context  1.30  4.875  1.625  -  -  0.065
 | openai-gpt-6.2-astra  | 5.20  | 26.00  | 6.50  | -   | -   | 0.26  |
 | --------------------- | ----- | ------ | ----- | --- | --- | ----- |
 openai-gpt-6.2-astra-long-context  10.40  39.00  13.00  -  -  0.52
-| openai-gpt-6.2-sol  | 1.30  | 6.50  | 1.625  | -   | -   | 0.065  |
-| ------------------- | ----- | ----- | ------ | --- | --- | ------ |
-openai-gpt-6.2-sol-long-context  2.60  9.75  3.25  -  -  0.13
 
 |     |     |     |     |     |     | 22  |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1701,71 +1698,71 @@ openai-gpt-6.2-sol-long-context  2.60  9.75  3.25  -  -  0.13
 Table 6(d): Snowflake AI Features Table, Snowflake CoWork, Cortex Agents, & Cortex Analyst via Snowflake CoWork or Cortex Agents
 Snowflake-managed compute (AI Credits per one million Tokens)
 Model
-|     |     |     |     | Cache Write  Cache Write  |     |     |
-| --- | --- | --- | --- | ------------------------- | --- | --- |
+|     |     |     |     |     | Cache Write  | Cache Write  |     |
+| --- | --- | --- | --- | --- | ------------ | ------------ | --- |
 Input  Output  Cache Write  (5-minute)  (60-minute)  Cache Read
-| openai-gpt-6.3-astra  | 5.20  | 26.00  | 6.50  | -   | -   | 0.26  |
-| --------------------- | ----- | ------ | ----- | --- | --- | ----- |
+| openai-gpt-6.2-sol  |     | 1.30  | 6.50  | 1.625  | -   | -   | 0.065  |
+| ------------------- | --- | ----- | ----- | ------ | --- | --- | ------ |
+openai-gpt-6.2-sol-long-context  2.60  9.75  3.25  -  -  0.13
+| openai-gpt-6.3-astra  |     | 5.20  | 26.00  | 6.50  | -   | -   | 0.26  |
+| --------------------- | --- | ----- | ------ | ----- | --- | --- | ----- |
 openai-gpt-6.3-astra-long-context  10.40  39.00  13.00  -  -  0.52
 
 Table 6(e): Snowflake AI Features Table, Snowflake CoCo
 Snowflake-managed compute (AI Credits per one million Tokens)
-Model
-Input  Output  Cache Write  Cache Write  Cache Write  Cache Read
-|                   |        |        |     | (5-minute)  | (60-minute)  |        |
-| ----------------- | ------ | ------ | --- | ----------- | ------------ | ------ |
-| claude-fable-5    | 5.50   | 27.50  | -   | 6.88        | -            | 0.55   |
-| claude-fable-5-1  | 5.50   | 27.50  | -   | 6.875       | -            | 0.138  |
-| claude-fable-5-2  | 4.40   | 22.00  | -   | 5.50        | -            | 0.11   |
-| claude-haiku-4-5  | 0.55   | 2.75   | -   | 0.688       | -            | 0.055  |
-| claude-haiku-5-5  | 0.055  | 0.275  | -   | 0.069       | -            | 0.006  |
+|                   | Model  |        |         |              | Cache Write  | Cache Write  |             |
+| ----------------- | ------ | ------ | ------- | ------------ | ------------ | ------------ | ----------- |
+|                   |        | Input  | Output  | Cache Write  |              |              | Cache Read  |
+|                   |        |        |         |              | (5-minute)   | (60-minute)  |             |
+| claude-fable-5    |        | 5.50   | 27.50   | -            | 6.88         | -            | 0.55        |
+| claude-fable-5-1  |        | 5.50   | 27.50   | -            | 6.875        | -            | 0.138       |
+| claude-fable-5-2  |        | 4.40   | 22.00   | -            | 5.50         | -            | 0.11        |
+| claude-haiku-4-5  |        | 0.55   | 2.75    | -            | 0.688        | -            | 0.055       |
+| claude-haiku-5-5  |        | 0.055  | 0.275   | -            | 0.069        | -            | 0.006       |
 claude-haiku-5-5-long-context  0.275  1.375  -  0.344  -  0.028
-| claude-opus-4-5              | 2.75   | 13.75   | -      | 3.44   | -   | 0.28   |
-| ---------------------------- | ------ | ------- | ------ | ------ | --- | ------ |
-| claude-opus-4-6              | 2.75   | 13.75   | -      | 3.44   | -   | 0.28   |
-| claude-opus-4-7              | 2.75   | 13.75   | -      | 3.44   | -   | 0.28   |
-| claude-opus-4-8              | 2.75   | 13.75   | -      | 3.44   | -   | 0.28   |
-| claude-opus-5                | 2.75   | 13.75   | -      | 3.438  | -   | 0.275  |
-| claude-opus-5-5              | 2.20   | 11.00   | -      | 2.75   | -   | 0.11   |
-| claude-sonnet-4-5            | 1.65   | 8.25    | -      | 2.07   | -   | 0.17   |
-| claude-sonnet-4-6            | 1.65   | 8.25    | -      | 2.07   | -   | 0.17   |
-| claude-sonnet-5              | 1.10   | 5.50    | -      | 1.375  | -   | 0.11   |
-| claude-sonnet-5-5            | 1.10   | 5.50    | -      | 1.375  | -   | 0.055  |
-| deepseek-v4-flash            | 0.242  | 0.726   | -      | -      | -   | 0.008  |
-| gemini-3.1-flash-lite        | 0.138  | 0.825   | -      | -      | -   | 0.014  |
-| gemini-3.7-flash23           | 0.413  | 2.063   | -      | -      | -   | 0.041  |
-| gemini-3.8-flash23           | 0.413  | 2.063   | -      | -      | -   | 0.041  |
-| gemini-4-argon               | 2.20   | 11.00   | -      | -      | -   | 0.11   |
-| gemini-4-carbon              | 2.20   | 11.00   | -      | -      | -   | 0.11   |
-| gemini-4-hydrogen            | 0.825  | 4.125   | -      | -      | -   | 0.042  |
-| gemini-4-neon                | 1.65   | 8.25    | -      | -      | -   | 0.083  |
-| glm-5.3                      | 0.924  | 2.904   | 1.155  | -      | -   | 0.172  |
-| glm-5.4                      | 0.77   | 2.42    | 0.963  | -      | -   | 0.143  |
-| grok-4.6                     | 1.10   | 3.30    | -      | -      | -   | 0.275  |
-| grok-4.7                     | 1.10   | 3.30    | -      | -      | -   | 0.275  |
-| kimi-k3                      | 1.65   | 8.25    | 2.063  | -      | -   | 0.165  |
-| kimi-k3.1-pro                | 1.265  | 6.325   | -      | -      | -   | 0.127  |
-| openai-gpt-5.2               | 0.97   | 7.70    | -      | -      | -   | 0.10   |
-| openai-gpt-5.4               | 1.38   | 8.25    | -      | -      | -   | 0.14   |
-| openai-gpt-5.4-long-context  | 2.75   | 12.375  | -      | -      | -   | 0.275  |
-| openai-gpt-5.5               | 2.75   | 16.50   | -      | -      | -   | 0.28   |
-| openai-gpt-5.5-long-context  | 5.50   | 24.75   | -      | -      | -   | 0.55   |
-| openai-gpt-5.6-luna          | 0.11   | 0.66    | 0.138  | -      | -   | 0.011  |
+| claude-opus-4-5           |     | 2.75   | 13.75  | -   | 3.44   | -   | 0.28   |
+| ------------------------- | --- | ------ | ------ | --- | ------ | --- | ------ |
+| claude-opus-4-6           |     | 2.75   | 13.75  | -   | 3.44   | -   | 0.28   |
+| claude-opus-4-7           |     | 2.75   | 13.75  | -   | 3.44   | -   | 0.28   |
+| claude-opus-4-8           |     | 2.75   | 13.75  | -   | 3.44   | -   | 0.28   |
+| claude-opus-5             |     | 2.75   | 13.75  | -   | 3.438  | -   | 0.275  |
+| claude-opus-5-5           |     | 2.20   | 11.00  | -   | 2.75   | -   | 0.11   |
+| claude-sonnet-4-5         |     | 1.65   | 8.25   | -   | 2.07   | -   | 0.17   |
+| claude-sonnet-4-6         |     | 1.65   | 8.25   | -   | 2.07   | -   | 0.17   |
+| claude-sonnet-5           |     | 1.10   | 5.50   | -   | 1.375  | -   | 0.11   |
+| claude-sonnet-5-5         |     | 1.10   | 5.50   | -   | 1.375  | -   | 0.055  |
+| deepseek-v4-flash         |     | 0.242  | 0.726  | -   | -      | -   | 0.008  |
+| deepseek-v4.1-flash-1214  |     | 0.165  | 0.66   | -   | -      | -   | 0.004  |
+| gemini-3.1-flash-lite     |     | 0.138  | 0.825  | -   | -      | -   | 0.014  |
+gemini-3.7-flash23
+|                              |     | 0.413  | 2.063   | -      | -   | -   | 0.041  |
+| ---------------------------- | --- | ------ | ------- | ------ | --- | --- | ------ |
+| gemini-3.8-flash23           |     | 0.413  | 2.063   | -      | -   | -   | 0.041  |
+| gemini-4-argon               |     | 2.20   | 11.00   | -      | -   | -   | 0.11   |
+| gemini-4-carbon              |     | 2.20   | 11.00   | -      | -   | -   | 0.11   |
+| gemini-4-hydrogen            |     | 0.825  | 4.125   | -      | -   | -   | 0.042  |
+| gemini-4-neon                |     | 1.65   | 8.25    | -      | -   | -   | 0.083  |
+| glm-5.3                      |     | 0.924  | 2.904   | 1.155  | -   | -   | 0.172  |
+| glm-5.4                      |     | 0.77   | 2.42    | 0.963  | -   | -   | 0.143  |
+| grok-4.6                     |     | 1.10   | 3.30    | -      | -   | -   | 0.275  |
+| grok-4.7                     |     | 1.10   | 3.30    | -      | -   | -   | 0.275  |
+| kimi-k3                      |     | 1.65   | 8.25    | 2.063  | -   | -   | 0.165  |
+| kimi-k3.1-pro                |     | 1.265  | 6.325   | -      | -   | -   | 0.127  |
+| openai-gpt-5.2               |     | 0.97   | 7.70    | -      | -   | -   | 0.10   |
+| openai-gpt-5.4               |     | 1.38   | 8.25    | -      | -   | -   | 0.14   |
+| openai-gpt-5.4-long-context  |     | 2.75   | 12.375  | -      | -   | -   | 0.275  |
+| openai-gpt-5.5               |     | 2.75   | 16.50   | -      | -   | -   | 0.28   |
+| openai-gpt-5.5-long-context  |     | 5.50   | 24.75   | -      | -   | -   | 0.55   |
+| openai-gpt-5.6-luna          |     | 0.11   | 0.66    | 0.138  | -   | -   | 0.011  |
 openai-gpt-5.6-luna-long-context  0.22  0.99  0.275  -  -  0.022
-| openai-gpt-5.6-sol  | 2.75  | 16.50  | 3.438  | -   | -   | 0.275  |
-| ------------------- | ----- | ------ | ------ | --- | --- | ------ |
+| openai-gpt-5.6-sol  |     | 2.75  | 16.50  | 3.438  | -   | -   | 0.275  |
+| ------------------- | --- | ----- | ------ | ------ | --- | --- | ------ |
 openai-gpt-5.6-sol-long-context  5.50  24.75  6.875  -  -  0.55
-| openai-gpt-5.6-terra  | 1.10  | 6.60  | 1.375  | -   | -   | 0.11  |
-| --------------------- | ----- | ----- | ------ | --- | --- | ----- |
+| openai-gpt-5.6-terra  |     | 1.10  | 6.60  | 1.375  | -   | -   | 0.11  |
+| --------------------- | --- | ----- | ----- | ------ | --- | --- | ----- |
 openai-gpt-5.6-terra-long-context  2.20  9.90  2.75  -  -  0.22
-| openai-gpt-6-astra  | 5.50  | 27.50  | 6.875  | -   | -   | 0.55  |
-| ------------------- | ----- | ------ | ------ | --- | --- | ----- |
-openai-gpt-6-astra-long-context  11.00  41.25  13.75  -  -  1.10
-| openai-gpt-6-luna  | 0.055  | 0.275  | 0.069  | -   | -   | 0.006  |
-| ------------------ | ------ | ------ | ------ | --- | --- | ------ |
 
-|     |     |     |     |     |     | 23  |
-| --- | --- | --- | --- | --- | --- | --- |
+  23
 
 Table 6(e): Snowflake AI Features Table, Snowflake CoCo
 Snowflake-managed compute (AI Credits per one million Tokens)
@@ -1773,6 +1770,11 @@ Model
 |     |     |     |     | Cache Write  | Cache Write  |     |     |
 | --- | --- | --- | --- | ------------ | ------------ | --- | --- |
 Input  Output  Cache Write  (5-minute)  (60-minute)  Cache Read
+| openai-gpt-6-astra  |     | 5.50  | 27.50  | 6.875  | -   | -   | 0.55  |
+| ------------------- | --- | ----- | ------ | ------ | --- | --- | ----- |
+openai-gpt-6-astra-long-context  11.00  41.25  13.75  -  -  1.10
+| openai-gpt-6-luna  |     | 0.055  | 0.275  | 0.069  | -   | -   | 0.006  |
+| ------------------ | --- | ------ | ------ | ------ | --- | --- | ------ |
 openai-gpt-6-luna-long-context  0.11  0.413  0.138  -  -  0.011
 | openai-gpt-6-sol               |     | 1.10  | 5.50  | 1.375  | -   | -   | 0.11   |
 | ------------------------------ | --- | ----- | ----- | ------ | --- | --- | ------ |
@@ -1814,8 +1816,7 @@ Table 6(g): Snowflake AI Features Table, Other
 AI_COMPLETE – twelvelabs-pegasus-1-2
 4.5 AI Credits per one million output tokens
 0.294 AI Credits per 1,000 video seconds
-AI_COMPLETE – twelvelabs-pegasus-1-5
-4.5 AI Credits per one million output tokens
+AI_COMPLETE – twelvelabs-pegasus-1-5  4.5 AI Credits per one million output tokens
 0.420 AI Credits per 1,000 video seconds
 0.084 AI Credits per 1,000 audio seconds
 AI_MULTI_EMBED – twelvelabs-marengo-embed-3-0
@@ -1825,24 +1826,21 @@ AI_PARSE_DOCUMENT – AGENTIC  8.18 AI Credits per 1,000 pages
 AI_PARSE_DOCUMENT – Layout   3.66 AI Credits per 1,000 pages
 | AI_PARSE_DOCUMENT– OCR   |     |     |     | 0.68 AI Credits per 1,000 pages  |     |     |     |
 | ------------------------ | --- | --- | --- | -------------------------------- | --- | --- | --- |
-AI Sensitive Data Classification – gemma-4-31b  0.084 AI Credits per one million input tokens
+0.084 AI Credits per one million input tokens
+AI Sensitive Data Classification – gemma-4-31b
 0.24 AI Credits per one million output tokens
 0.15 AI Credits per one million input tokens
 AI Sensitive Data Classification – openai-gpt-5-mini
 1.2 AI Credits per one million output tokens
-AI Sensitive Data Classification – qwen3-32b  0.09 AI Credits per one million input tokens
+0.09 AI Credits per one million input tokens
+AI Sensitive Data Classification – qwen3-32b
 0.36 AI Credits per one million output tokens
 Batch Cortex Search  0.12 AI Credits per GB/hr of indexed data
 | Cortex Analyst  |     |     |     | 67 Platform Credits per 1,000 messages24  |     |     |     |
 | --------------- | --- | --- | --- | ----------------------------------------- | --- | --- | --- |
 0 AI Credits per 1k Tool Calls for Snowflake-managed and third-party agents to
-access Snowflake endpoints
 Cortex Tools
-8 AI Credits per 1k Tool Calls for third-party agents to access non-Snowflake
-endpoints
-Cortex Tools – Advanced Governance   10 AI Credits per 1k Tool Calls
-| Cortex Search   |     |     |     | 6.3 AI Credits per GB/mo of indexed data  |     |     |     |
-| --------------- | --- | --- | --- | ----------------------------------------- | --- | --- | --- |
+access Snowflake endpoints
 
 24 This pricing will only be applicable when using the Cortex Analyst API.
 
@@ -1851,6 +1849,10 @@ Cortex Tools – Advanced Governance   10 AI Credits per 1k Tool Calls
 
 Table 6(g): Snowflake AI Features Table, Other
 Feature Snowflake-managed compute
+8 AI Credits per 1k Tool Calls for third-party agents to access non-Snowflake
+endpoints
+Cortex Tools – Advanced Governance 10 AI Credits per 1k Tool Calls
+Cortex Search 6.3 AI Credits per GB/mo of indexed data
 0.10 AI Credits per one million input tokens
 Dynamic Model Routing25 0.10 AI Credits per one million output tokens
 0.10 AI Credits per one million cache write tokens
@@ -1890,8 +1892,6 @@ Records Powering Views (per Month) Platform Credits per month
 Table 9: Snowflake AI Data Package
 Feature Per account
 Snowflake AI Data Package $2,083/month ($25,000 annualized)
-Additional Accounts. You may request additional Accounts through the Snowflake Service or by filing a support ticket. Notwithstanding the foregoing, you
-may be required to sign an Order Form to add new VPS accounts.
 25 Dynamic Model Routing fees are charged in addition to the standard consumption pricing of the underlying model selected.
 26 Each Provisioned Throughput reservation is subject to minimum PTU quantities and incremental quantities, as described in the Documentation.
 27 A “Licensed Core” is a single processing core in a CPU, multiplied by the Licensing Factor, where such processing core is: (i) running an Oracle
@@ -1904,6 +1904,8 @@ after month 36, the license fee is paid in full and S&M fees auto-renew in 12-mo
 12-month commitment, which auto-renews in 12-month increments.
 25
 
+Additional Accounts. You may request additional Accounts through the Snowflake Service or by filing a support ticket. Notwithstanding the foregoing, you
+may be required to sign an Order Form to add new VPS accounts.
 Non-U.S. Order Forms. Customer is responsible for all Taxes associated with its purchases or use of, or access to, the Snowflake offerings. If Snowflake
 has the legal obligation to pay or collect such Taxes, Snowflake will invoice Customer and Customer will pay that amount unless Customer provides
 Snowflake with a valid tax exemption certificate authorized by the appropriate taxing authority. Taxes will not be deducted from payments to Snowflake,
